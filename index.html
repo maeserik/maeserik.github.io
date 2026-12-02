@@ -286,9 +286,19 @@
     .cars-grid, .packages { grid-template-columns: 1fr; }
     .pkg.featured { transform: none; }
     .steps { grid-template-columns: 1fr 1fr; }
-    .nav ul { display: none; }
+    .nav > ul { display: none; }
+    .mnav { display: block; }
     .hero-number { display: none; }
   }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .mnav { display: none; position: relative; }
+  .mnav summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 0 16px; background: var(--panel); border: 1px solid var(--line); color: var(--text); font-weight: 800; text-transform: uppercase; font-size: 13px; letter-spacing: .06em; }
+  .mnav summary::-webkit-details-marker { display: none; }
+  .mnav ul { position: absolute; right: 0; top: calc(100% + 10px); min-width: 230px; display: flex; flex-direction: column; list-style: none; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--red); box-shadow: 0 20px 40px -12px rgba(0,0,0,.6); z-index: 30; }
+  .mnav ul a { display: flex; align-items: center; min-height: 48px; padding: 0 20px; color: var(--text); text-decoration: none; font-weight: 800; text-transform: uppercase; font-size: 14px; letter-spacing: .06em; border-bottom: 1px solid var(--line); }
+  .mnav ul li:last-child a { border-bottom: 0; color: var(--red); }
+  .mnav ul a::after { display: none; }
+  section[id] { scroll-margin-top: 80px; }
   @media (max-width: 600px) {
     section { padding: 64px 0; }
     .slant-top, .cta { padding-top: 90px; }
@@ -296,9 +306,19 @@
     .hero { min-height: auto; padding: 72px 0 110px; }
     .hero-stats { gap: 22px; }
     .badge287 { font-size: 76px; }
-    .nav { height: 62px; }
+    .nav { height: 64px; }
     .logo { font-size: 22px; }
-    .nav .btn { padding: 12px 16px; font-size: 13px; }
+    .nav .btn { min-height: 44px; padding: 0 14px; font-size: 13px; display: inline-flex; align-items: center; }
+    .wrap { padding: 0 16px; }
+    h2 { font-size: clamp(34px, 9vw, 48px); }
+    .lead { font-size: 16px; }
+    .step .n { font-size: 64px; }
+    .rent-card, form { padding: 26px 22px; }
+    section .btn { display: flex; justify-content: center; align-items: center; width: 100%; max-width: 420px; min-height: 52px; }
+    .agenda select, .seg button { min-height: 44px; }
+    .agenda select, .agenda-bar > * { width: 100%; }
+    summary { min-height: 44px; display: flex; align-items: center; }
+    input, select, textarea { min-height: 48px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -318,7 +338,20 @@
       <li><a href="#rent">Rent a car</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a href="#book" class="btn">Book a seat</a>
+    <div class="nav-actions">
+      <details class="mnav">
+        <summary>Menu</summary>
+        <ul>
+          <li><a href="#cars" onclick="this.closest('details').open=false">Fleet</a></li>
+          <li><a href="#experiences" onclick="this.closest('details').open=false">Track days</a></li>
+          <li><a href="#agenda" onclick="this.closest('details').open=false">Agenda</a></li>
+          <li><a href="#rent" onclick="this.closest('details').open=false">Rent a car</a></li>
+          <li><a href="#faq" onclick="this.closest('details').open=false">FAQ</a></li>
+          <li><a href="#book" onclick="this.closest('details').open=false">Book a seat</a></li>
+        </ul>
+      </details>
+      <a href="#book" class="btn">Book a seat</a>
+    </div>
   </div>
 </header>
 
@@ -767,7 +800,7 @@
     var EV = RAW.map(function (r) {
       return { d: r[0], end: r[1], k: r[2], circuit: CIRC[r[2]].name, country: CIRC[r[2]].c,
                org: r[3], type: r[4] === "O" ? "Training" : "Free driving", price: r[5], status: r[6], url: BASE + r[7] };
-    }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+    }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }).slice(0, 10);
 
     var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
     var DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
